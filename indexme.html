@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- এডিট করুন: ব্রাউজারের ট্যাবে যে নাম দেখাবে -->
+  <title>Md Maksudul Islam | Mechanical Engineering Portfolio</title>
+
+  <!-- Google Fonts: Engineering & Tech Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =======================================================
+       THEME & PROFESSIONAL ENGINEERING COLOR PALETTE
+       ======================================================= */
+    :root {
+      --primary: #0284c7;         /* Engineering Steel Blue */
+      --primary-dark: #0369a1;
+      --accent: #f59e0b;          /* Industrial Amber Accent */
+      --bg: #f8fafc;              /* Crisp Engineering Paper */
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --grid-line: rgba(2, 132, 199, 0.06);
+      --grid-major: rgba(2, 132, 199, 0.11);
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Dark Mode: CAD Workspace Aesthetic */
+    body.dark {
+      --primary: #38bdf8;
+      --primary-dark: #0ea5e9;
+      --accent: #fbbf24;
+      --bg: #0b1120;              /* Deep CAD Dark Slate */
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --grid-line: rgba(56, 189, 248, 0.05);
+      --grid-major: rgba(56, 189, 248, 0.10);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    /* Professional Blueprint / CAD Engineering Grid Background */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= NAVBAR ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.dark header {
+      background: rgba(11, 17, 32, 0.88);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .theme-btn, .menu-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      padding: 85px 0 70px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--primary);
+      background: rgba(2, 132, 199, 0.1);
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      padding: 6px 14px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 2.85rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-role {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Engineering Profile Frame */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .profile-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0f172a, #0284c7);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3.5rem;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 2px;
+    }
+
+    .profile-meta {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= SECTIONS ================= */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      margin-bottom: 42px;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* ================= ABOUT & EDUCATION ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .edu-item {
+      border-left: 3px solid var(--primary);
+      padding-left: 16px;
+      margin-top: 12px;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .edu-uni {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin: 4px 0;
+    }
+
+    .edu-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= SKILLS ================= */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .skill-badge {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .skill-badge.highlight {
+      border-color: rgba(2, 132, 199, 0.4);
+      background: rgba(2, 132, 199, 0.08);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* ================= CAD & DESIGN PROJECTS ================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 26px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .project-thumb {
+      height: 185px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* CAD Blueprint Placeholder Graphics */
+    .cad-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .project-type-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .project-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .project-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tech-tags span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: rgba(2, 132, 199, 0.1);
+      color: var(--primary);
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .project-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .project-footer a {
+      color: var(--primary);
+    }
+
+    .project-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= ROADMAP / FUTURE-READY SECTION ================= */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .timeline-card span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .timeline-card h4 {
+      margin: 6px 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .timeline-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= CONTACT ================= */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 28px;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 10px auto 26px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 26px 24px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 45px;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 2.15rem;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-group {
+        justify-content: center;
+      }
+
+      .profile-card {
+        max-width: 280px;
+        margin: 0 auto;
+        order: -1;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-btn {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+    }
+  
+    /* ===== BACKGROUND আর ফাঁকা জায়গা (এখান থেকে বদলান) ===== */
+    :root {
+      --bg-glow: rgba(2, 132, 199, 0.13);     /* উপরের হালকা নীল আভা */
+      --bg-glow-2: rgba(30, 58, 138, 0.09);   /* পাশের গাঢ় নীল আভা */
+      --bg-grid: rgba(15, 23, 42, 0.045);     /* গ্রিডের দাগ */
+      --bg-bottom: #eef2f7;                   /* নিচের রং */
+      --contact-gap: 70px;                    /* Academic Focus আর Contact-এর মাঝের ফাঁকা */
+    }
+    body.dark {
+      --bg-glow: rgba(56, 189, 248, 0.13);
+      --bg-glow-2: rgba(99, 102, 241, 0.10);
+      --bg-grid: rgba(148, 163, 184, 0.05);
+      --bg-bottom: #070b16;
+    }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 70% 45% at 85% 0%, var(--bg-glow), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 0% 45%, var(--bg-glow-2), transparent 70%),
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(180deg, var(--bg), var(--bg-bottom));
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+      background-attachment: fixed;
+    }
+    #contact { margin-top: var(--contact-gap); }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">
+          <span class="logo-mark">ME</span>
+          <span>MD MAKSUDUL ISLAM</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">CAD Projects</a></li>
+          <li><a href="#journey">Academic Focus</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button class="theme-btn" id="themeToggle">🌙 Dark CAD</button></li>
+        </ul>
+
+        <button class="menu-btn" id="menuToggle">☰ Menu</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="container hero">
+    <div>
+      <div class="status-pill">
+        <span>⚙️</span> B.Sc. in Mechanical Engineering • 1st Year
+      </div>
+
+      <!-- এডিট করুন: আপনার নাম -->
+      <h1>MD MAKSUDUL ISLAM RAKHI</h1>
+      <div class="hero-role">Mechanical Engineering Undergraduate at MIST</div>
+
+      <p>
+        1st-year Mechanical Engineering student at Military Institute of Science and Technology (MIST) with a strong interest in 3D CAD modeling, mechanical component design, and foundational engineering programming.
+      </p>
+
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">Explore Design Projects</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        <!-- ভবিষ্যতে CV যোগ করলে '#' এর জায়গায় 'cv.pdf' লিখবেন -->
+        <!-- <a href="cv.pdf" target="_blank" class="btn btn-outline">Download CV</a> -->
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-frame">
+        <!-- এডিট করুন: ফোল্ডারে আপনার ছবি 'profile.jpg' নামে রাখলে এখানে দেখাবে -->
+        <img src="profile.jpg.jpeg" alt="Md Maksudul Islam" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="avatar-fallback"></div>
+      </div>
+      <div class="profile-meta">
+        <span>DEPT: ME // MIST</span>
+        <span>STATUS: LEVEL-1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT & EDUCATION ================= -->
+  <section id="about" class="container">
+    <div class="section-header">
+      <span class="section-tag">01 // Profile & Background</span>
+      <h2 class="section-title">About & Education</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="card">
+        <h3><span>📐</span> Engineering Profile</h3>
+        <p>
+          I am currently pursuing my undergraduate studies in Mechanical Engineering at the Military Institute of Science and Technology (MIST). As a first-year student, I am building a solid foundation in engineering graphics, mechanics, and computational problem-solving.
+        </p>
+        <p>
+          My primary interest lies in transforming mechanical concepts into precise 3D models using SolidWorks and applying programming fundamentals to solve technical challenges efficiently.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3><span>🎓</span> Education</h3>
+        <div class="edu-item">
+          <div class="edu-degree">B.Sc. in Mechanical Engineering</div>
+          <div class="edu-uni">Military Institute of Science and Technology (MIST)</div>
+          <div class="edu-year">1st Year Undergraduate • Present</div>
+          <p style="margin-top: 8px; font-size: 0.9rem;">
+            Relevant Focus: Engineering Drawing & CAD, Basic Engineering Mechanics, Structured Programming, Engineering Mathematics.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TECHNICAL SKILLS ================= -->
+  <section id="skills" class="container">
+    <div class="section-header">
+      <span class="section-tag">02 // Capabilities</span>
+      <h2 class="section-title">Technical Skills</h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="card">
+        <h3><span>🛠️</span> CAD & Mechanical Design</h3>
+        <p>Creating 3D parts, assemblies, and standard engineering views.</p>
+        <div class="skill-list">
+          <span class="skill-badge highlight">SolidWorks (3D Modeling)</span>
+          <span class="skill-badge highlight">Part Design & Assembly</span>
+          <span class="skill-badge">2D Engineering Drafting</span>
+          <span class="skill-badge">Isometric & Orthographic Views</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span>💻</span> Programming & Tools</h3>
+        <p>Foundational coding skills for logic building and engineering tasks.</p>
+        <div class="skill-list">
+          <!-- এডিট করুন: আপনি যে ল্যাঙ্গুয়েজ পারেন সেটি রাখুন (যেমন C, C++, Python) -->
+          <span class="skill-badge highlight">Basic Coding (C / Python)</span>
+          <span class="skill-badge">Algorithm & Logic Building</span>
+          <span class="skill-badge">Technical Documentation</span>
+          <span class="skill-badge">MS Office & Presentations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DESIGN & CAD PROJECTS ================= -->
+  <section id="projects" class="container">
+    <div class="section-header">
+      <span class="section-tag">03 // Portfolio Showcase</span>
+      <h2 class="section-title">CAD & Design Projects</h2>
+    </div>
+
+    <div class="projects-grid">
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- এডিট করুন: প্রজেক্ট ১ (আপনার নিজের SolidWorks প্রজেক্টের নাম, বিবরণ ও ছবি দিন) -->
+      <article class="project-card">
+        <div class="project-thumb">
+          <span class="project-type-badge">SOLIDWORKS</span>
+          <!-- ছবি যোগ করতে চাইলে নিচের লাইন ব্যবহার করুন এবং project1.jpg ফোল্ডারে রাখুন -->
+          <img src="project1.jpg.jpg" alt="CAD Project 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='none';">
+          <div class="none">
+           
+            <span>                                              </span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>Turbofan Jet Engine Cutaway Assembly </h3>
+            <p>A cutaway 3D assembly preview of a turbofan jet engine modeled in SOLIDWORKS, showcasing the internal layout from the intake fan and multi-stage compressors to the combustion chamber, turbine stages, and exhaust nozzle. Designed as part of a 1st-year Mechanical Engineering CAD project at MIST to explore complex sub-assembly structure, concentric mating, and internal component packaging.</p>
+            <div class="tech-tags">
+              <span>SolidWorks</span>
+              <span>3D Modeling</span>
+              <span>2D Drafting</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <span class="mono" style="color: var(--text-muted); font-size: 0.8rem;">CAD Practice</span>
+            <!-- এডিট করুন: গুগল ড্রাইভ বা GrabCAD লিংক থাকলে '#' এর জায়গায় বসান -->
+            <a href="#" target="_blank">View Files(soon) / Render →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- এডিট করুন: প্রজেক্ট ২ -->
+      <article class="project-card">
+        <div class="project-thumb">
+          <span class="project-type-badge">ASSEMBLY</span>
+          <img src="project2.jpg.png" alt="CAD Project 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="cad-placeholder">
+           
+          </div>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>Spur Gear & Shaft Assembly</h3>
+            <p>A foundational SOLIDWORKS assembly pairing a spur gear with a stepped shaft and cut-extruded keyway slot for torque transmission—an early 1st-year Mechanical Engineering CAD exercise focused on assembly mating and power-transmission basics.</p>
+            <div class="tech-tags">
+              <span>SolidWorks</span>
+              <span>Assembly Mates</span>
+              <span>Mechanism</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <span class="mono" style="color: var(--text-muted); font-size: 0.8rem;">Mechanical Design</span>
+            <a href="gear_assembly.zip.zip" download>Download SolidWorks Files →</a>
+          </div>
+        </div>
+      </article>
+
+ 
+
+
+
+
+
+
+
+
+
+     <!-- এডিট করুন: প্রজেক্ট ৩ -->
+      <article class="project-card">
+        <div class="project-thumb">
+          <span class="project-type-badge">3D PART</span>
+          <img src="project3.jpg" alt="CAD Project 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="cad-placeholder">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+            <span>COMING SOON</span>
+          </div>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>4-Stroke IC Car Engine Assembly</h3>
+            <p>A 3D CAD assembly of a 4-stroke internal combustion (IC) car engine modeled in SOLIDWORKS, highlighting the core mechanical architecture including the engine block, pistons, connecting rods, crankshaft, camshaft, valves, and cylinder head. Built as part of a 1st-year Mechanical Engineering CAD project at MIST to practice mechanical mating, reciprocating motion mechanics, and multi-part component design.</p>
+            <div class="tech-tags">
+              <span>SolidWorks</span>
+              <span>Basic Coding</span>
+              <span>Problem Solving</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <span class="mono" style="color: var(--text-muted); font-size: 0.8rem;">Coursework / Self</span>
+            <a href="#" target="_blank">View Project(soon) →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= ACADEMIC FOCUS & GROWTH (ভবিষ্যতে ক্লাব/অভিজ্ঞতা যোগ করার জন্য) ================= -->
+  <section id="journey" class="container">
+    <div class="section-header">
+      <span class="section-tag">04 // Roadmap & Goals</span>
+      <h2 class="section-title">Current Focus & Engineering Goals</h2>
+    </div>
+
+    <div class="timeline-grid">
+      <div class="timeline-card">
+        <span>CURRENT // 1ST YEAR</span>
+        <h4>CAD & Engineering Fundamentals</h4>
+        <p>Strengthening SolidWorks proficiency, engineering drawing standards, and foundational coding skills at MIST.</p>
+      </div>
+
+      <div class="timeline-card">
+        <span>NEXT STEP // SKILLS</span>
+        <h4>Simulation & Technical Clubs</h4>
+        <p>Planning to explore FEA/CFD basics, participate in MIST technical competitions, and collaborate on hardware design teams.</p>
+      </div>
+
+      <div class="timeline-card">
+        <span>LONG-TERM GOAL</span>
+        <h4>Product Design & Engineering</h4>
+        <p>Bridging mechanical design, manufacturing principles, and automation to build reliable real-world engineering systems.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="container">
+    <div class="contact-card">
+      <span class="section-tag">05 // Connect</span>
+      <h2 class="section-title">Get in Touch</h2>
+      <p>
+        I am always open to connecting with fellow engineering students, mentors, and teams working on CAD design or mechanical projects.
+      </p>
+
+      <div class="contact-links">
+        <!-- এডিট করুন: আপনার আসল ইমেইল ও প্রোফাইল লিংক বসান -->
+        <a href="mailto:mdmaksudulislamrakhi@gmail.com" class="btn btn-primary">📧 Email Me</a>
+        <a href="https://www.linkedin.com" target="_blank" class="btn btn-outline">LinkedIn(soon)</a>
+        <a href="https://grabcad.com" target="_blank" class="btn btn-outline">GrabCAD(soon)</a>
+        <a href="https://github.com/mdmaksudulislamrakhi" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <p>© <span id="year"></span> MD MAKSUDUL ISLAM • B.Sc. in Mechanical Engineering, MIST</p>
+  </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeToggle.textContent = document.body.classList.contains('dark')
+        ? '☀️ Light Paper'
+        : '🌙 Dark CAD';
+    });
+  </script>
+
+</body>
+</html>
